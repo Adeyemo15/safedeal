@@ -1,2 +1,6 @@
 # safedeal
-Day 1 of SafeDeal: built a working demo. Learned HTML forms, CSS, JavaScript buttons, and why data in the address bar can't be trusted.
+A simple safe-deal link for buyers and sellers. A learning project; no real money is used.
+
+**Works now:** create a deal and move it from payment to release.
+
+**Next:** save deals in a database, add logins and make sure only the buyer can confirm receipt.

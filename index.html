@@ -32,11 +32,38 @@
 </head>
 <body>
   <h1>Create a safe deal</h1>
-  <form action="order.html">
+  <form id="deal-form">
     <label>Item name <input type="text" name="item" required></label><br><br>
     <label>Seller's name <input type="text" name="seller" required></label><br><br>
     <label>Price (₦) <input type="number" name="price" min="1" required></label><br><br>
     <button type="submit">Create deal link</button>
   </form>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const db = supabase.createClient(
+    "https://xohkbaqvchetceqtgrye.supabase.co",
+    "sb_publishable_Y8vCvrBn_FVG4JLBh2IeqQ_qi-1lFRa"
+  );
+
+  const form = document.getElementById("deal-form");
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    const values = new FormData(form);
+    const deal = {
+      id: crypto.randomUUID(),
+      item: values.get("item"),
+      seller: values.get("seller"),
+      price: Number(values.get("price"))
+    };
+
+    const { error } = await db.from("deals").insert(deal);
+    if (error) {
+      alert("Not saved: " + error.message);
+      return;
+    }
+    window.location.href = "order.html?" + new URLSearchParams(deal);
+  });
+</script>
 </body>
 </html>

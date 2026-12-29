@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SafeDeal</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 0 16px;
+    background: #f4f6f8;
+    color: #1f2933;
+  }
+  input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    margin-top: 6px;
+  }
+  button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #0a7d55;
+    color: white;
+    font-size: 16px;
+  }
+</style>
+</head>
+<body>
+  <h1>Create a safe deal</h1>
+  <form action="order.html">
+    <label>Item name <input type="text" name="item" required></label><br><br>
+    <label>Seller's name <input type="text" name="seller" required></label><br><br>
+    <label>Price (₦) <input type="number" name="price" min="1" required></label><br><br>
+    <button type="submit">Create deal link</button>
+  </form>
+</body>
+</html>

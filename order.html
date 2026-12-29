@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your deal</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 0 16px;
+    background: #f4f6f8;
+    color: #1f2933;
+  }
+  input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    margin-top: 6px;
+  }
+  button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #0a7d55;
+    color: white;
+    font-size: 16px;
+  }
+</style>
+</head>
+<body>
+  <h1>Deal details</h1>
+  <p>Item: <span id="item"></span></p>
+  <p>Seller: <span id="seller"></span></p>
+  <p>Price: ₦<span id="price"></span></p>
+
+<p>Status: <strong id="status">Waiting for payment</strong></p>
+<button id="next">Pay (pretend)</button>
+
+  <script>
+    const data = new URLSearchParams(window.location.search);
+    document.getElementById("item").textContent = data.get("item");
+    document.getElementById("seller").textContent = data.get("seller");
+    document.getElementById("price").textContent = data.get("price");
+const steps = ["Waiting for payment", "Paid", "Sent", "Received", "Released"];
+const labels = ["Pay (pretend)", "Mark as sent", "Confirm received", "Release money"];
+let current = 0;
+
+const button = document.getElementById("next");
+button.addEventListener("click", function () {
+  current = current + 1;
+  document.getElementById("status").textContent = steps[current];
+  if (current < labels.length) {
+    button.textContent = labels[current];
+  } else {
+    button.hidden = true;
+  }
+});
+  </script>
+</body>
+</html>

@@ -39,26 +39,51 @@
 <p>Status: <strong id="status">Waiting for payment</strong></p>
 <button id="next">Pay (pretend)</button>
 
-  <script>
-    const data = new URLSearchParams(window.location.search);
-    document.getElementById("item").textContent = data.get("item");
-    document.getElementById("seller").textContent = data.get("seller");
-    document.getElementById("price").textContent = data.get("price");
-const steps = ["Waiting for payment", "Paid", "Sent", "Received", "Released"];
-const labels = ["Pay (pretend)", "Mark as sent", "Confirm received", "Release money"];
-let current = 0;
+  
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const db = supabase.createClient(
+    "https://xohkbaqvchetceqtgrye.supabase.co",
+    "sb_publishable_Y8vCvrBn_FVG4JLBh2IeqQ_qi-1lFRa"
+  );
 
-const button = document.getElementById("next");
-button.addEventListener("click", function () {
-  current = current + 1;
-  document.getElementById("status").textContent = steps[current];
-  if (current < labels.length) {
-    button.textContent = labels[current];
-  } else {
-    button.hidden = true;
+  const steps = ["Waiting for payment", "Paid", "Sent", "Received", "Released"];
+  const labels = ["Pay (pretend)", "Mark as sent", "Confirm received", "Release money"];
+  let current = 0;
+  const button = document.getElementById("next");
+  button.hidden = true;
+
+  function show(id, text) {
+    document.getElementById(id).textContent = text;
   }
-});
-  </script>
 
+  function showStatus() {
+    show("status", steps[current]);
+    button.hidden = current >= labels.length;
+    if (!button.hidden) button.textContent = labels[current];
+  }
+
+  async function loadDeal() {
+    const id = new URLSearchParams(window.location.search).get("id");
+    const { data, error } = await db.rpc("get_deal", { deal_id: id });
+    if (error || !data || data.length === 0) {
+      show("status", "Deal not found");
+      return;
+    }
+    const deal = data[0];
+    show("item", deal.item);
+    show("seller", deal.seller);
+    show("price", deal.price);
+    current = steps.indexOf(deal.status);
+    showStatus();
+  }
+
+  button.addEventListener("click", function () {
+    current = current + 1;
+    showStatus();
+  });
+
+  loadDeal();
+</script>
 </body>
 </html>

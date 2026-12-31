@@ -78,8 +78,14 @@
     showStatus();
   }
 
-  button.addEventListener("click", function () {
-    current = current + 1;
+   button.addEventListener("click", async function () {
+    const id = new URLSearchParams(window.location.search).get("id");
+    const { data, error } = await db.rpc("advance_deal", { deal_id: id });
+    if (error) {
+      alert(error.message);
+      return;
+    }
+    current = steps.indexOf(data);
     showStatus();
   });
 

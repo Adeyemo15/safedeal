@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 400px; margin: 40px auto; padding: 0 16px; background: #f4f6f8; color: #1f2933; }
+    input { display: block; width: 100%; box-sizing: border-box; padding: 10px; margin-top: 6px; }
+    button { width: 100%; padding: 12px; margin-bottom: 8px; border: none; border-radius: 8px; background: #0a7d55; color: white; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <h1>SafeDeal login</h1>
+  <p id="who">Not logged in</p>
+  <form id="login-form">
+    <label>Email <input type="email" name="email" required></label><br>
+    <label>Password <input type="password" name="password" required></label><br>
+    <button type="submit">Log in</button>
+  </form>
+  <button id="logout">Log out</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const db = supabase.createClient(
+      "https://xohkbaqvchetceqtgrye.supabase.co",
+      "sb_publishable_Y8vCvrBn_FVG4JLBh2IeqQ_qi-1lFRa"
+    );
+    const form = document.getElementById("login-form");
+
+    async function showUser() {
+      const { data } = await db.auth.getSession();
+      document.getElementById("who").textContent = data.session
+        ? "Logged in as " + data.session.user.email
+        : "Not logged in";
+    }
+
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      const values = new FormData(form);
+      const { error } = await db.auth.signInWithPassword({
+        email: values.get("email"),
+        password: values.get("password")
+      });
+      if (error) alert(error.message);
+      form.reset();
+      showUser();
+    });
+
+    document.getElementById("logout").addEventListener("click", async function () {
+      await db.auth.signOut();
+      showUser();
+    });
+
+    showUser();
+  </script>
+</body>
+</html>
